@@ -313,6 +313,15 @@ if S:
   </div>
 </section>"""
 
+EMPRESA = cfg.get("empresa", cfg["nome"])
+_p = EMPRESA.split(" ", 1)
+marca_html = e(_p[0]) + (f' <span>{e(_p[1])}</span>' if len(_p) > 1 else "")
+ANO = __import__("datetime").date.today().year
+LOGO_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x=".75" y=".75" width="30.5" height="30.5" rx="7.5" fill="#223D30" stroke="#D4AF37" stroke-opacity=".55" stroke-width="1.5"/>'
+            '<path d="M10 8v16h12" fill="none" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M15.5 19.5c.8-5.2 3.8-8.4 9-9.5-.9 5.3-3.9 8.4-9 9.5z" fill="#D4AF37"/></svg>')
+
 og_img = ""
 if projetos:
     p0 = projetos[0]["slug"]
@@ -323,9 +332,11 @@ page = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(cfg['nome'])} · Portfólio</title>
+<title>{e(EMPRESA)} · Dashboards, CRMs e Automações | {e(cfg['nome'])}</title>
+<link rel="icon" href="data:image/svg+xml,{quote(LOGO_SVG)}">
+<meta name="theme-color" content="#223D30">
 <meta name="description" content="{e(cfg['subtitulo'])}">
-<meta property="og:title" content="{e(cfg['nome'])} · Portfólio">
+<meta property="og:title" content="{e(EMPRESA)} · Dashboards, CRMs e Automações">
 <meta property="og:description" content="{e(cfg['subtitulo'])}">
 {f'<meta property="og:image" content="{og_img}">' if og_img else ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,7 +345,7 @@ page = f"""<!doctype html>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#">{e(cfg['nome'])}</a>
+  <a class="brand" href="#" aria-label="{e(EMPRESA)}">{LOGO_SVG}<span class="brand-txt"><b>{marca_html}</b><small>por {e(cfg['nome'])}</small></span></a>
   <nav>{nav}</nav>
   {f'<a class="btn sm wa" href="{wa_url}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a>' if wa_url else '<a class="btn sm" href="#contato">Contato</a>'}
 </header>
@@ -359,7 +370,7 @@ page = f"""<!doctype html>
   <div class="cta-btns">{contato_html}</div>
 </section>
 
-<footer>© {e(cfg['nome'])}</footer>
+<footer>© {ANO} <span class="brand-foot">{marca_html}</span> · {e(cfg['nome'])}</footer>
 
 {f'<a class="wa-float" href="{wa_url}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{WA_ICON}</a>' if wa_url else ''}
 
